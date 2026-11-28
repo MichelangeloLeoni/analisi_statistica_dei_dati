@@ -1,7 +1,7 @@
-'''
+"""
 Script that generate the plot of the likelihood-ratio ordering for a gaussian
 distribution with mean mu and unit variance, to be put on the notes.
-'''
+"""
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import norm

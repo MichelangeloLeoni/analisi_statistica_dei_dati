@@ -1,7 +1,7 @@
-'''
+"""
 Script that builds the Neyman confidence belt for a Gaussian with non-negative mean, 
 using both probability ordering and likelihood ratio ordering.
-'''
+"""
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import norm
@@ -16,7 +16,7 @@ x_grid = np.linspace(-3.5, 5.0, 700)
 dx = x_grid[1] - x_grid[0]
 
 def mu_hat(x):
-    '''Wrapper for the MLE function'''
+    """Wrapper for the MLE function"""
     return np.maximum(0.0, x)
 
 estimator = asdinterval.IntervalEstimator(

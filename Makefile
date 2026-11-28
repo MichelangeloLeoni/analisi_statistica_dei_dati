@@ -41,7 +41,6 @@ MKDIR = mkdir -p
 
 MAIN = analisi_statistica_dei_dati
 PY_DIR = scripts
-SRC_DIR = src/asd/interval_estimation
 
 OUT_DIR = .build
 STAMP_DIR = .stamps
@@ -53,9 +52,8 @@ VERSION := $(shell git describe --tags --always --abbrev=0)
 
 # ------------------------
 PY_SOURCES  = $(wildcard $(PY_DIR)/*.py)
-SRC_SOURCES = $(wildcard $(SRC_DIR)/*.py)
 
-SOURCES = $(PY_SOURCES) $(SRC_SOURCES)
+SOURCES = $(PY_SOURCES)
 
 STAMPS = $(patsubst %.py,$(STAMP_DIR)/%.stamp,$(SOURCES))
 

@@ -1,7 +1,7 @@
-'''
+"""
 Script that follows an example application of the Kolmogorov-Smirnov test, creating the 
 appropriate tables and plots.
-'''
+"""
 import numpy as np
 import matplotlib.pyplot as plt
 from asd import utils

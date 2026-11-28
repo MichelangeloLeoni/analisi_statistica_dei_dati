@@ -1,4 +1,4 @@
-'''
+"""
 Script that computes confidence intervals in the Poisson case using:
 - log-likelihood ratio (Wilks) method
 - central intervals
@@ -6,7 +6,7 @@ Script that computes confidence intervals in the Poisson case using:
 
 It also evaluates and plots the coverage error of the LLR method,
 and generates a LaTeX table for comparison.
-'''
+"""
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.optimize import root_scalar
@@ -19,7 +19,7 @@ CL = 0.95
 
 # START SNIPPET 1
 def calculate_llr_intervals(n_values, cl=CL):
-    '''
+    """
     Compute likelihood-ratio (Wilks) intervals for Poisson counts.
 
     For each observed count n, solves the likelihood ratio equation:
@@ -34,7 +34,7 @@ def calculate_llr_intervals(n_values, cl=CL):
     Output:
         intervals : list of tuples
             (lower, upper) bounds for each n.
-    '''
+    """
 
     # Critical value from chi-square distribution (Wilks' theorem)
     critical_value = chi2.ppf(cl, df=1)
@@ -43,11 +43,11 @@ def calculate_llr_intervals(n_values, cl=CL):
     for n in n_values:
 
         def lam(mu, n=n):
-            '''
+            """
             Likelihood ratio equation for Poisson model.
 
             Returns zero at the interval boundaries.
-            '''
+            """
             if n == 0:
                 return 2 * mu - critical_value
             if mu <= 0:
@@ -71,7 +71,7 @@ def calculate_llr_intervals(n_values, cl=CL):
 
 # START SNIPPET 2
 def calculate_central_interval_mu(n_obs, cl=CL):
-    '''
+    """
     Compute central confidence interval for Poisson mean.
 
     The interval is defined by equal tail probabilities.
@@ -85,7 +85,7 @@ def calculate_central_interval_mu(n_obs, cl=CL):
     Output:
         (low, high) : tuple
             Central confidence interval.
-    '''
+    """
 
     alpha = 1 - cl
 
@@ -183,11 +183,11 @@ plt.close()
 
 # Format intervals for LaTeX output
 def fmt_interval(a, b):
-    '''
+    """
     Format a confidence interval for LaTeX table.
 
     Adjusts precision depending on magnitude.
-    '''
+    """
     if np.isnan(a) or np.isnan(b):
         return r"$\text{--}$"
 

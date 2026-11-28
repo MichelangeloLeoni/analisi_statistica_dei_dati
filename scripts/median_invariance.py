@@ -1,7 +1,7 @@
-'''
+"""
 Script that genertes a simple plot to illustrate the invariance
 of the median under monotone transformation.
-'''
+"""
 import numpy as np
 import matplotlib.pyplot as plt
 from asd import utils

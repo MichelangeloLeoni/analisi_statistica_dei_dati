@@ -1,7 +1,7 @@
-'''
+"""
 Script that builds the confidence belts for a uniform distribution
 with unknown upper bound.
-'''
+"""
 import numpy as np
 import matplotlib.pyplot as plt
 from asd import utils
@@ -18,7 +18,7 @@ m_grid = np.linspace(0.0, 12, 500)
 x_grid = np.linspace(0, 6, 500)
 
 def lower_acceptance(m, x ,cl=CL):
-    '''Lower ordering: accept x in [0, cl*m]'''
+    """Lower ordering: accept x in [0, cl*m]"""
 
     lower = 0
     upper = cl * m
@@ -26,7 +26,7 @@ def lower_acceptance(m, x ,cl=CL):
     return np.where((x >= lower) & (x <= upper))[0]
 
 def lr_acceptance(m, x, cl=CL):
-    '''LR/Central ordering: accept x in [m*(1-cl), m]'''
+    """LR/Central ordering: accept x in [m*(1-cl), m]"""
 
     lower = m * (1-cl)
     upper = m
@@ -34,7 +34,7 @@ def lr_acceptance(m, x, cl=CL):
     return np.where((x >= lower) & (x <= upper))[0]
 
 def build_belt(acceptance_func, mu_grid, x, cl=CL):
-    '''Build the confidence belt for a given acceptance function.'''
+    """Build the confidence belt for a given acceptance function."""
 
     x_low = []
     x_high = []
@@ -51,7 +51,7 @@ xlow_lr, xhigh_lr = build_belt(lr_acceptance, m_grid, x_grid)
 
 # Generate table
 def fmt(a, b):
-    '''Format the confidence interval as a LaTeX string.'''
+    """Format the confidence interval as a LaTeX string."""
 
     return rf"${a:.2f} \leq m \leq {b:.2f}$"
 

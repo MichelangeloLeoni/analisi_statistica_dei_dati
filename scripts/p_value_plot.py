@@ -1,7 +1,7 @@
-'''
+"""
 Script that generates a plot to visualize the properties of p-values, 
 especially the fact that they are uniformly distributed under the null hypothesis.
-'''
+"""
 import numpy as np
 import matplotlib.pyplot as plt
 from asd import utils

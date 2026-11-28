@@ -1,4 +1,4 @@
-'''Script that generates a plot for a contaminated gaussian pdf'''
+"""Script that generates a plot for a contaminated gaussian pdf"""
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import norm

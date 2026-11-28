@@ -1,8 +1,8 @@
-'''
+"""
 Script that generates two plots to illustrate the construction of Neyman confidence
 belts for a binomial model using different ordering methods, 
 and the corresponding coverage curves.
-'''
+"""
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import binom
@@ -23,7 +23,7 @@ order = [
 ]
 
 def binomial(x, p):
-    '''Wrapper for the binomial pmf'''
+    """Wrapper for the binomial pmf"""
     return binom.pmf(x, N, p)
 
 estimator = asdinterval.IntervalEstimator(

@@ -1,4 +1,4 @@
-'''Script that plots the binomial likelihood function for different values of n and k.'''
+"""Script that plots the binomial likelihood function for different values of n and k."""
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.special import comb
@@ -12,10 +12,10 @@ K3 = 25
 xx = np.linspace(0, 1, 1000)
 
 def binomial_pmf(k, n, p):
-    '''
+    """
     Compute binomial probability mass function for k successes
     in n trials given success probability p.
-    '''
+    """
 
     return comb(n, k) * (p ** k) * ((1 - p) ** (n - k))
 

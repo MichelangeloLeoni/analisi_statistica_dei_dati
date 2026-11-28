@@ -59,6 +59,12 @@ For additional targets and advanced usage, refer to the comments inside the `Mak
 
 ---
 
+## Windows
+
+_To be implemented_
+
+---
+
 ## Manual (Brute-Force) Compilation
 
 If you prefer not to use the Makefile, follow the previous instructions up to step 4, then proceed manually.
@@ -85,9 +91,7 @@ pdflatex analisi_statistica_dei_dati.tex
 
 You may need to run the command multiple times to correctly resolve references, citations, and indexes.
 
----
-
-## Warning
+### Warning
 
 Manual compilation is significantly less efficient than using the provided Makefile.
 
@@ -98,6 +102,20 @@ In particular:
 - and multiple compilation passes may be required
 
 For these reasons, using the Makefile-based workflow is strongly recommended.
+
+---
+
+# Python code
+
+This project contains various Python files used to generate plots and tables to be included in the notes. The scripts responsible for generating plots and tables can be found inside the `scripts` folder. They are automatically executed when compiling the document using the Makefile, to make sure that everything needed in the document is being generated.
+
+These scripts often rely on the package `asd`, which is also implemented in this project. This small library provides mathematical and statistical utilities to perform certain tasks, mainly interval estimations, needed when creating plots and tables.
+
+For practical reasons, and since the coding part was not the main focus of this project, many of these Python files were AI-generated. We manually checked them, but the codebase is still frankly a mess and lacks a clean and functional implementation.
+
+For this reason, we happily welcome contributions aimed at fixing this mess and bringing some sense of order to the Python code.
+
+---
 
 # Preface:
 
@@ -113,7 +131,4 @@ These notes will therefore most likely evolve with time, and hopefully will be e
 
 We wish you the best of luck in your studies!
 
----
-
 **Michelangelo and Jacopo**
-

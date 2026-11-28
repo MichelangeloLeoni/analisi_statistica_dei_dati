@@ -1,7 +1,7 @@
-'''
+"""
 Script that generates a plot to illustrate the construction of Bayesian credible intervals 
 using different ordering methods.
-'''
+"""
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import poisson
@@ -63,7 +63,7 @@ lo_high, hi_high = bayesian.upper_bound(k, m, poisson.pmf, lambda mu: PRIOR, cl=
 
 # Generate LaTeX table
 def fmt(a, b):
-    '''Format the interval in LaTeX math mode'''
+    """Format the interval in LaTeX math mode"""
     return rf"${a:.2f} \leq \mu \leq {b:.2f}$" # format the interval in LaTeX math mode
 
 utils.table_generator(

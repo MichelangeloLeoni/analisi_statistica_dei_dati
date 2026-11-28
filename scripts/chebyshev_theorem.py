@@ -1,4 +1,4 @@
-'''Script that generate a plot to illustrate part of the Chebyshev's theorem dimonstration.'''
+"""Script that generate a plot to illustrate part of the Chebyshev's theorem dimonstration."""
 import numpy as np
 import matplotlib.pyplot as plt
 from asd import utils
@@ -10,7 +10,7 @@ K = 1.5
 Y_VALS = K * SI
 
 def indicator_function(x, mu, threshold):
-    '''Implement the indicator function'''
+    """Implement the indicator function"""
 
     return np.where(np.abs(x - mu) >= threshold, 1.0, 0.0)
 

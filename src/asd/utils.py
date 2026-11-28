@@ -1,13 +1,13 @@
-'''Utilities for the Analisi Statistica dei Dati notes.'''
+"""Utilities for the Analisi Statistica dei Dati notes."""
 import matplotlib
 
 def pgf_generator(**kwargs):
-    '''
+    """
     Generates a matplotlib figure and axis with PGF settings for LaTeX integration.
     
     Parameters:
         **kwargs: Keyword arguments to pass to plt.subplots() for figure and axis creation.
-    '''
+    """
 
     matplotlib.use("pgf")
     matplotlib.rcParams.update({
@@ -25,7 +25,7 @@ def pgf_generator(**kwargs):
     return matplotlib.pyplot.subplots(**kwargs)
 
 def table_generator(n_columns: int, labels: tuple, content: tuple, output_file_name: str, note: str = None):
-    '''
+    """
     Generates a LaTeX table and writes it to a file. At the moment the content is expected to be 
     already formatted as LaTeX math mode strings, but this can be extended in the future to allow
     for more flexible content formatting.
@@ -38,7 +38,7 @@ def table_generator(n_columns: int, labels: tuple, content: tuple, output_file_n
             e.g. (n_table, wilks_intervals, lr_intervals, central_intervals)
         output_file_name: Name of the output .tex file to write the table to.
         note: Optional trailing LaTeX text to append after the table.
-    '''
+    """
 
     table = r"""
     \begin{center}
@@ -78,7 +78,7 @@ def table_generator(n_columns: int, labels: tuple, content: tuple, output_file_n
             f.write("\n")
 
 def code_snippet_generator(start_tag, end_tag, output_file_name, file=__file__):
-    '''
+    """
     Extracts a code snippet from the current file between specified start and end tags, 
     formats it as a LaTeX minted environment, and writes it to a .tex file.
     Parameters:
@@ -86,7 +86,7 @@ def code_snippet_generator(start_tag, end_tag, output_file_name, file=__file__):
         end_tag: String that marks the end of the code snippet in the source file.
         output_file_name: Name of the output .tex file to write the code snippet to.
         file: The source file to read the code snippet from (default is the current file).
-    '''
+    """
 
     with open(file, "r", encoding="utf-8") as f:
         lines = f.readlines()

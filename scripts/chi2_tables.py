@@ -1,9 +1,9 @@
-'''
+"""
 Script that generates two LaTeX tables of chi-squared values for various degrees of freedom and p-values.
 The first table (chi2_table_high.tex) contains chi-squared values for upper-tail probabilities above 0.5
 The second table (chi2_table_low.tex) contains chi-squared values for upper-tail probabilities below 0.5
 Then, it generates two visualizations of the chi-squared distribution with shaded areas corresponding to specific upper-tail probabilities (0.75 and 0.25).
-'''
+"""
 from scipy.stats import chi2
 import numpy as np
 from asd import utils

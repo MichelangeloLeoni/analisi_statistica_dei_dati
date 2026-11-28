@@ -1,6 +1,6 @@
-'''
+"""
 Script that generates a plot to visualize how to combine p-values, 
-'''
+"""
 import numpy as np
 import matplotlib.pyplot as plt
 from asd import utils

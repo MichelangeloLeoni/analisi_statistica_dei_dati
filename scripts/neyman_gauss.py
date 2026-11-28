@@ -1,7 +1,7 @@
-'''
+"""
 Script that builds the Neyman confidence belt for a Gaussian
 with mean allowed to be any real number.
-'''
+"""
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import norm
@@ -15,7 +15,7 @@ mu_grid = np.linspace(-3.0, 3.0, 400)
 xx = np.linspace(-8.0, 8.0, 2000)
 
 def gauss(x, mu):
-    '''Wrapper for the gauss pdf'''
+    """Wrapper for the gauss pdf"""
     return norm.pdf(x, loc=mu, scale=1)
 
 estimator = asdinterval.IntervalEstimator(

@@ -1,24 +1,24 @@
-'''
+"""
 Module conteining the class that function as an
 interface for various interval estimation related
 tasks.
-'''
+"""
 from dataclasses import dataclass, field
 from typing import Callable
 import numpy as np
-from asd.interval_estimation import neyman
-from asd import utils
+from . import neyman
+from .. import utils
 
 @dataclass
 class IntervalEstimator:
-    '''
+    """
     High-level interface for confidence interval estimation.
 
     This class wraps:
     - the probability model
     - the Neyman construction
     - utilities for likelihood ratio, coverage, and interval extraction
-    '''
+    """
 
     prob_func: callable
     cl: float
@@ -31,11 +31,11 @@ class IntervalEstimator:
     neyman: "neyman.NeymanConstruction" = field(init=False)
 
     def __post_init__(self):
-        '''
+        """
         Post-initialization step.
 
         Computes grid spacing and builds the NeymanConstruction object.
-        '''
+        """
 
         # Define grid spacing depending on discrete/continuous model
         self.dx = 1 if self.discrete else self.x_range[1] - self.x_range[0]
@@ -49,7 +49,7 @@ class IntervalEstimator:
         )
 
     def ratio(self, mu):
-        '''
+        """
         Likelihood ratio used for Feldman–Cousins ordering.
 
         It compares the probability at a given mu with the maximum-likelihood
@@ -62,7 +62,7 @@ class IntervalEstimator:
         Output:
             ratio : array-like
                 Likelihood ratio evaluated over x_range.
-        '''
+        """
 
         pdf = self.pdf(mu)
 
@@ -72,7 +72,7 @@ class IntervalEstimator:
         return pdf / den
 
     def pdf(self, mu):
-        '''
+        """
         Evaluate the probability density (or mass) function at fixed mu.
 
         Parameters:
@@ -82,12 +82,12 @@ class IntervalEstimator:
         Output:
             pdf : array-like
                 Probability distribution over x_range.
-        '''
+        """
         return self.prob_func(self.x_range, mu)
 
     # START SNIPPET
     def coverage(self, intervals):
-        '''
+        """
         Compute coverage of confidence intervals over the parameter grid.
 
         For each true value of mu, integrates the probability of observing
@@ -100,7 +100,7 @@ class IntervalEstimator:
         Output:
             cov : array-like
                 Coverage probability as a function of mu.
-        '''
+        """
 
         cov = []
 
@@ -121,7 +121,7 @@ class IntervalEstimator:
     # END SNIPPET
 
     def masks_to_bounds(self, mask_list):
-        '''
+        """
         Convert Neyman acceptance masks into interval bounds in x-space.
 
         Parameters:
@@ -133,7 +133,7 @@ class IntervalEstimator:
                 Lower bounds of acceptance regions.
             x_high : array-like
                 Upper bounds of acceptance regions.
-        '''
+        """
 
         x_low = []
         x_high = []
@@ -156,7 +156,7 @@ class IntervalEstimator:
 
 
 def find_intervals_indices(mask):
-    '''
+    """
     Identify contiguous acceptance intervals in a boolean mask.
 
     This is useful when the acceptance region is not a single block
@@ -171,7 +171,7 @@ def find_intervals_indices(mask):
             Indices where True regions begin.
         ends : list of int
             Indices where True regions end.
-    '''
+    """
 
     starts = []
     ends = []

@@ -1,7 +1,7 @@
-'''
+"""
 Script that plots the likelihood function for a uniform distribution with unknown upper bound,
 given a single observation.
-'''
+"""
 import numpy as np
 import matplotlib.pyplot as plt
 from asd import utils

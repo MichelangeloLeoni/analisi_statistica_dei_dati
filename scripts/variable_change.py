@@ -1,8 +1,8 @@
-'''
+"""
 Script that generates a plot to show why sometimes
 you have to sum when performing variable change on pdfs.
 Example: y = x^2
-'''
+"""
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import norm

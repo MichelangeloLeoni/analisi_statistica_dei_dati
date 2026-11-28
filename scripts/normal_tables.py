@@ -1,8 +1,7 @@
-'''
+"""
 Script to generate tables for the normal distribution, including:
 1. A table mapping significance levels (alpha) to critical sigma values.
-
-'''
+"""
 from scipy.stats import norm
 import numpy as np
 from asd import utils

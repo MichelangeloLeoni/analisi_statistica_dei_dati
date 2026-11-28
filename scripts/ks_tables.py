@@ -1,6 +1,6 @@
-''' 
+""" 
 Script that generates a LaTeX table of Kolmogorov-Smirnov critical values for various sample sizes and significance levels. 
-'''
+"""
 
 import numpy as np
 from scipy.stats import kstwo, kstwobign

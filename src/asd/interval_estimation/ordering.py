@@ -1,13 +1,13 @@
-'''
+"""
 Module conteining the main ordering functions to be
 used in the various interval estimation algorithms
-'''
+"""
 import numpy as np
-from asd import utils
+from .. import utils
 
 # START SNIPPET
 def score_ordering(score, pdf, cl, dx):
-    '''
+    """
     Builds a Neyman acceptance region using probability (score-value) ordering.
 
     The function sorts observations by a given score (typically likelihood-ratio or
@@ -29,7 +29,7 @@ def score_ordering(score, pdf, cl, dx):
             Boolean mask selecting the acceptance region.
         threshold : float
             Critical value of the ordering variable defining the cutoff.
-    '''
+    """
 
     # Sort indices in descending order of the score (highest first)
     order = np.argsort(score)[::-1]
@@ -51,7 +51,7 @@ def score_ordering(score, pdf, cl, dx):
     return score >= threshold, threshold
 
 def upper_ordering(x_range, pdf, cl, dx):
-    '''
+    """
     Constructs a one-sided upper confidence interval (right tail).
 
     The acceptance region includes values from the lower end of the
@@ -73,7 +73,7 @@ def upper_ordering(x_range, pdf, cl, dx):
             Boolean mask selecting values below the threshold.
         threshold : float
             Upper bound of the confidence interval.
-    '''
+    """
 
     # Initialize cumulative probability
     cum = 0.0
@@ -92,7 +92,7 @@ def upper_ordering(x_range, pdf, cl, dx):
     return x_range <= threshold, threshold
 
 def lower_ordering(x_range, pdf, cl, dx):
-    '''
+    """
     Constructs a one-sided lower confidence interval (left tail).
 
     The acceptance region includes values from the upper end of the
@@ -114,7 +114,7 @@ def lower_ordering(x_range, pdf, cl, dx):
             Boolean mask selecting values above the threshold.
         threshold : float
             Lower bound of the confidence interval.
-    '''
+    """
 
     # Initialize cumulative probability
     cum = 0.0
@@ -132,7 +132,7 @@ def lower_ordering(x_range, pdf, cl, dx):
     return x_range >= threshold, threshold
 
 def central_ordering(x_range, pdf, cl, dx):
-    '''
+    """
     Constructs a central (two-sided) confidence interval.
 
     The acceptance region is defined by removing equal probability
@@ -154,7 +154,7 @@ def central_ordering(x_range, pdf, cl, dx):
             Boolean mask selecting the central acceptance region.
         thresholds : tuple (low, high)
             Lower and upper bounds of the confidence interval.
-    '''
+    """
 
     alpha = 1.0 - cl
     tail = alpha / 2.0

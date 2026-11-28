@@ -1,6 +1,6 @@
-'''
+"""
 Script that generate a plot of a particular pmf with distant peaks to be used in a counterexample
-'''
+"""
 import numpy as np
 import matplotlib.pyplot as plt
 from asd import utils
