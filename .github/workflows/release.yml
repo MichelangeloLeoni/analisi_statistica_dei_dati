@@ -36,7 +36,22 @@ jobs:
           pip install .
 
       - name: Run production build
-        run: make production
+        run: make production -j
+
+      - name: Debug LaTeX failure
+        if: always()
+        run: |
+          LOG=".build/production_analisi_statistica_dei_dati.log"
+
+          if [ -f "$LOG" ]; then
+            echo "===== ERROR MESSAGES ====="
+            grep -n -B 5 -A 15 -E '^!|Error:|Fatal error' "$LOG" || true
+
+            echo "===== LAST 100 LINES ====="
+            tail -n 100 "$LOG"
+          else
+            echo "LaTeX log not found!"
+          fi
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
