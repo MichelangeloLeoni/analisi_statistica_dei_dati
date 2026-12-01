@@ -26,11 +26,13 @@ jobs:
             python3 \
             latexmk \
             texlive-latex-base \
+            texlive-latex-recommended \
             texlive-latex-extra \
+            texlive-pictures \
             texlive-fonts-recommended \
-            texlive-lang-italian \
+            texlive-bibtex-extra \
             texlive-science \
-            texlive-pictures
+            texlive-lang-english
           pip install .
 
       - name: Run production build
