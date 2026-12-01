@@ -1,0 +1,43 @@
+
+name: Release PDF
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            python3 \
+            latexmk \
+            texlive-latex-base \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-lang-italian \
+            texlive-science \
+            texlive-pictures
+          pip install .
+
+      - name: Run production build
+        run: make production
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: production_analisi_statistica_dei_dati.pdf
+          generate_release_notes: true
