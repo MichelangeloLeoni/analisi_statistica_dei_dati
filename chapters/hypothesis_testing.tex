@@ -17,7 +17,7 @@ H_i\cap H_j = \emptyset \quad \forall i\neq j
 
 What we mean to say here is that the hypotheses themselves are disjointed, so $H_0:\theta=3$ and $H_1:\theta>0$ will naturally bring ambiguity. However, it is not necessary for $p(x;H_i)$ and $p(x;H_j)$\sidenote{Here we use the probability of $x$ given the hypothesis, but of course it could be the probability of a certain statistic of $x$ instead} to have no overlap whatsoever. Usually, we find ourselves in the situation where some data \emph{could have} been extracted from either distribution (i.e. for that $x$ both $p(x;H)>0$) and we need to use a hypothesis test to try to reject one in favor of the other.
 
-In order to do this need to define a statistic, namely a \emph{Test statistic}, such that given some experimental data we can quantitatively select to reject or not the null hypothesis \cite{casella2002statistical}. The way that we do this is by defining a \textbf{critical (rejection) region} $\C$ such that if the output of the Test falls within this region we can reject $H_0$. For example, if we use as a Test statistic the sample mean, we can specify that $H_0$ be rejected if this statistic, $T(x)=\bar{x}$ is, for example, less than $5$. In this case, the critical region would be $\C=\{\left(x_1,\dots,x_N\right):\bar{x}<5\}$.  
+In order to do this, we need to define a statistic, namely a \emph{Test statistic}, such that given some experimental data we can quantitatively select to reject or not the null hypothesis \cite{casella2002statistical}. The way that we do this is by defining a \textbf{critical (rejection) region} $\C$ such that if the output of the Test falls within this region we can reject $H_0$. For example, if we use as a Test statistic the sample mean, we can specify that $H_0$ be rejected if this statistic, $T(x)=\bar{x}$ is, for example, less than $5$. In this case, the critical region would be $\C=\{\left(x_1,\dots,x_N\right):\bar{x}<5\}$.  
 
 To give an informal one-line definition:
 
@@ -160,7 +160,7 @@ We can then, in order of "strength", define three different properties of Tests:
 A Test on a simple hypothesis can be \textbf{maximally powerful} (MP) for some certain $\tilde{i}$:
 
 	\[
-	\text{pow}_T(\tilde{i})\geq\text{pow}_{T^\prime}(i)\quad \forall T^\prime
+	\text{pow}_T(\tilde{i})\geq\text{pow}_{T^\prime}(\tilde{i})\quad \forall T^\prime
 	\tag{MP Test}
 	\]
 
