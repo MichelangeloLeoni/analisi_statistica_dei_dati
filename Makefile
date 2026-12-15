@@ -44,7 +44,7 @@ PY_DIR = scripts
 
 OUT_DIR = .build
 STAMP_DIR = .stamps
-REQUIRED_DIRS = $(OUT_DIR) images tables code $(OUT_DIR)/chapters $(OUT_DIR)/appendices
+REQUIRED_DIRS = $(OUT_DIR) images tables code $(OUT_DIR)/chapters $(OUT_DIR)/appendices $(OUT_DIR)/additional
 
 LATEXMK = latexmk -pdf -shell-escape -interaction=nonstopmode -halt-on-error -auxdir=$(OUT_DIR) -silent -file-line-error
 
