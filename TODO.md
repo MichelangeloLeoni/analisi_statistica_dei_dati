@@ -1,5 +1,4 @@
 # TODO
-- [ ] Make sure you talk about **evidence** and **MAP** (in the bayesian framework context)
 - [ ] Finish the **"Important distribution"** appendix  
     - [ ] Exponential  
     - [ ] Poisson  

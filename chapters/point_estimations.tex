@@ -12,19 +12,74 @@ Remember, we can't measure parameters, so usually when we read that a parameter 
 Our job during this chapter will be to explore the different kinds of point estimators and to understand their properties so that we can decide, in the course of our data analyst careers, which tool is right for which job. Unfortunately, there is no "best way" that fits all of the situations we might find ourselves in, and the expert analyst is the one that knows how to justify their choice in a convincing matter.\sidenote{Note: not the one who makes the \emph{best} choice, as often it's unclear which properties we can afford to abandon in favor of others.}
 
 \section{Bayesian point estimator}
-Let's, as we have done before, discuss the Bayesian case first, where our parameter $\theta$ follows a pdf. In this case, it's natural to start from the posterior as described in (\ref{def:posterior}), $p(\theta|x_0)$, and take its maximum as the estimator $\hat{\theta}$ for $\theta$. 
+Let's, as we have done before, discuss the Bayesian case first, where our parameter $\theta$ follows a pdf. 
+The first natural approach is to consider the maximum of the posterior distribution as described in (\ref{def:posterior}), $p(\theta|x_0)$, obtaining the Maximum A Posteriori (\textbf{MAP}) estimator:
 
+\[
+\hat\theta_{MAP}=\arg\max_{\theta} p(\theta\mid x_0)
+\]
+
+In other words, the MAP estimator corresponds to the mode of the posterior distribution.\\
 This is a natural yet unsatisfying approach - I know everything I could ever hope to know about $\theta$ through the full knowledge of the posterior and I waste the whole shape of the distribution only considering the maximum? We can definitely do better than that, and often when we are fortunate enough to find ourselves in this situation we can choose to abandon point estimates entirely in favor of other techniques that fully use the information contained in the posterior. 
 
-For example, usually we can talk about the problem in terms of minimizing some sort of risk function $r(\tilde{\theta},\theta)$, which for example can have the form $r = (\tilde{\theta}-\theta)^2$ (quadratic risk). We intend that
+A more general approach is to minimize the expected loss, also known
+as \textit{posterior risk}. Given a loss function
+$L(\tilde{\theta},\theta)$, we define:
+
+\[
+R(\tilde{\theta}\mid x_0)
+=
+\int L(\tilde{\theta},\theta)
+p(\theta\mid x_0)\,\dd\theta
+\]
+
+The Bayesian point estimator is the value minimizing this risk:
+
+\[
+\hat{\theta}_{Bayes}
+=
+\arg\min_{\tilde{\theta}} R(\tilde{\theta}\mid x_0)
+\]
+
+The choice of the loss function determines the resulting estimator.
+For example:
+
+\begin{itemize}
+	\item \textbf{Quadratic loss:}
 	\[
-	\tilde{\theta} = \E_\theta[\theta] = \int\theta\cdot p(\theta|x_0)\dd \theta
+	L(\tilde{\theta},\theta)
+	=
+	(\tilde{\theta}-\theta)^2
 	\]
+	leads to the posterior mean:
+	\[
+	\hat{\theta}_{Bayes}
+	=
+	\mathbb{E}[\theta\mid x_0]
+	\]
+	
+	\item \textbf{Zero-one loss:}
+	\[
+	L(\tilde{\theta},\theta)
+	=
+	\mathbb{I}_{\{\tilde{\theta}\neq\theta\}}
+	\]
+	for discrete parameters, leads to the MAP estimator:
+	\[
+	\hat{\theta}_{Bayes}
+	=
+	\arg\max_{\theta}p(\theta\mid x_0)
+	=
+	\hat{\theta}_{MAP}
+	\]
+\end{itemize}
 
-From this we can see that taking the maximum of the posterior is equivalent to using the risk function $r(\tilde{\theta},\theta)=P(\tilde{\theta}\neq\theta)$, which makes sense to use if $\theta$ is discrete. 
-\todo{example of quadratic and maximum risk?}
+Thus, the MAP and the posterior mean are two possible Bayesian
+estimators, corresponding to different choices of loss function.
+Alternatively, we can retain the entire posterior distribution,
+avoiding point estimation altogether.
 
-To be honest, this formalism will not be looked further upon, and is rarer to find with respect to the "classic" frequentist approach, which is the one that is blindly intended when not specified, and on which we will spend the rest of the chapter.
+To be honest, this formalism will not be looked further upon, and is rarer to find with respect to the "classic" frequentist approach\sidenote{The importance of this type of Bayesian inference in the theoretical foundations and practical applications of \textit{machine learning} cannot be overstated.}, which is the one that is blindly intended when not specified, and on which we will spend the rest of the chapter.
 \todo{Bayesian point estimation is used in Compito 16/07/2018 Problema 1 Punto 6. We might want to insert that extract as an example since we never displayed (even in the lecture) how to perform such point estimation.}
 
 \section{The classic point estimator}
