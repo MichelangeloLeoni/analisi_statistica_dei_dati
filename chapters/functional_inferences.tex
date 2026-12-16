@@ -146,7 +146,15 @@ and using Bayes' theorem (\ref{th:Bayes}) we can write:
 	\label{def:posterior}
 	\end{equation}
  
- In words: the \textbf{posterior} probability $p(\theta|x_0)$ is the product of the Likelihood times the \textbf{prior} probability $p(\theta)$ (times a multiplicative normalization factor $p(x_0$), which is the marginal probability of observing $x$ under our whole prior model). When it exists, it is naturally a better tool than the likelihood function for functional inferences as it builds upon it by adding the information tied to the distribution of $\theta$ itself. 
+ In words: the \textbf{posterior} probability $p(\theta|x_0)$ is the product of the Likelihood times the \textbf{prior} probability $p(\theta)$, divided by a normalization factor $p(x_0)$. This latter quantity is called the marginal likelihood, or more commonly, the \textbf{Bayesian evidence}:
+ 
+ \[
+ p(x_0)=\int p(x_0|\theta)p(\theta)\dd\theta
+ \]
+ 
+ It represents the probability of observing the data $x_0$, marginalizing over all possible values of $\theta$, weighted according to their prior probabilities. In other words, while the likelihood measures how well a specific parameter configuration explains the observations, the evidence measures how well the entire probabilistic model explains them.
+ 
+ When it exists, the posterior is naturally a better tool than the likelihood function for functional inferences as it builds upon it by adding the information tied to the distribution of $\theta$ itself. 
  
  While the Likelihood function is not necessarily integrable, the product $p(\theta)\cdot L_{x_0}(\theta)$ must be, as the posterior must be normalized. 
  
